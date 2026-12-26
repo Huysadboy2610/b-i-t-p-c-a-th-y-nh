@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Shop DEBUG - Thời trang</title>
+	<style>
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			color: #292929;
+			font-family: Arial, sans-serif;
+		}
+
+		.site-header {
+			border-bottom: 1px solid #e5e5e5;
+			background: #fff;
+		}
+
+		.navbar {
+			max-width: 1200px;
+			min-height: 92px;
+			margin: 0 auto;
+			padding: 14px 20px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 24px;
+		}
+
+		.brand {
+			color: #292929;
+			font-size: 20px;
+			font-weight: 700;
+			text-decoration: none;
+			white-space: nowrap;
+		}
+
+		.nav-links {
+			display: flex;
+			align-items: center;
+			gap: 30px;
+		}
+
+		.nav-links a {
+			color: #666;
+			font-size: 17px;
+			text-decoration: none;
+		}
+
+		.nav-links a:hover,
+		.nav-links a:focus {
+			color: #c62828;
+		}
+
+		.search {
+			display: flex;
+			gap: 8px;
+		}
+
+		.search input {
+			width: 210px;
+			padding: 10px 12px;
+			border: 1px solid #ccc;
+			border-radius: 5px;
+			font: inherit;
+		}
+
+		.search button {
+			padding: 10px 14px;
+			border: 1px solid #dc3545;
+			border-radius: 5px;
+			background: #fff;
+			color: #c62828;
+			font: inherit;
+			cursor: pointer;
+		}
+
+		main {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 22px 20px 40px;
+		}
+
+		.product-section + .product-section {
+			margin-top: 40px;
+		}
+
+		h1 {
+			margin: 0 0 18px;
+			font-size: 30px;
+			font-weight: 500;
+		}
+
+		.products {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 20px;
+		}
+
+		.product-card {
+			overflow: hidden;
+			border: 1px solid #ddd;
+			border-radius: 5px;
+			background: #fff;
+			box-shadow: 0 1px 3px #00000012;
+		}
+
+		.product-card img {
+			display: block;
+			width: 100%;
+			height: 300px;
+			object-fit: cover;
+			background: #f3f3f3;
+		}
+
+		.product-info {
+			padding: 16px;
+		}
+
+		.product-info h2 {
+			min-height: 48px;
+			margin: 0 0 10px;
+			font-size: 18px;
+			font-weight: 500;
+			line-height: 1.35;
+		}
+
+		.product-code {
+			color: #777;
+			font-size: 14px;
+		}
+
+		.product-price {
+			margin: 12px 0 16px;
+			font-size: 18px;
+		}
+
+		.buy-button {
+			padding: 10px 15px;
+			border: 0;
+			border-radius: 4px;
+			background: #087cf0;
+			color: #fff;
+			font: inherit;
+			cursor: pointer;
+		}
+
+		.buy-button:hover,
+		.buy-button:focus {
+			background: #0669ce;
+		}
+
+		@media (max-width: 850px) {
+			.navbar {
+				flex-wrap: wrap;
+			}
+
+			.products {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+		}
+
+		@media (max-width: 520px) {
+			.navbar {
+				gap: 14px;
+			}
+
+			.nav-links {
+				width: 100%;
+				justify-content: space-between;
+				gap: 10px;
+			}
+
+			.nav-links a {
+				font-size: 15px;
+			}
+
+			.search {
+				width: 100%;
+			}
+
+			.search input {
+				flex: 1;
+				min-width: 0;
+			}
+
+			.products {
+				grid-template-columns: 1fr;
+			}
+
+			.product-card img {
+				height: 280px;
+			}
+		}
+	</style>
+</head>
+<body onload="listProducts()">
+	<header class="site-header">
+		<nav class="navbar" aria-label="Điều hướng chính">
+			<a class="brand" href="#">Shop DEBUG</a>
+			<div class="nav-links">
+				<a href="#">Trang chủ</a>
+				<a href="#man">Thời Trang Nam</a>
+				<a href="#woman">Thời Trang Nữ</a>
+				<a href="#news">Tin Tức</a>
+			</div>
+			<form class="search" role="search">
+				<input id="search-input" type="search" placeholder="Tìm kiếm ..." aria-label="Tìm sản phẩm">
+				<button type="submit">Tìm kiếm</button>
+			</form>
+		</nav>
+	</header>
+
+	<main>
+		<section class="product-section" aria-labelledby="man-heading">
+			<h1 id="man-heading">THỜI TRANG NAM</h1>
+			<div class="products" id="man"></div>
+		</section>
+
+		<section class="product-section" aria-labelledby="woman-heading">
+			<h1 id="woman-heading">THỜI TRANG NỮ</h1>
+			<div class="products" id="woman"></div>
+		</section>
+	</main>
+
+	<script src="thaydinh.js"></script>
+	<script>
+		function renderProducts(containerId, products, query) {
+			const container = document.getElementById(containerId);
+			const searchText = query.trim().toLocaleLowerCase("vi");
+			const matchingProducts = products.filter(function (product) {
+				return (product.name + " " + product.code).toLocaleLowerCase("vi").includes(searchText);
+			});
+
+			container.replaceChildren();
+			matchingProducts.forEach(function (product) {
+				const card = document.createElement("article");
+				card.className = "product-card";
+
+				const image = document.createElement("img");
+				image.src = product.image;
+				image.alt = product.name;
+				image.loading = "lazy";
+
+				const info = document.createElement("div");
+				info.className = "product-info";
+
+				const name = document.createElement("h2");
+				name.textContent = product.name;
+
+				const code = document.createElement("div");
+				code.className = "product-code";
+				code.textContent = "Mã sản phẩm: " + product.code;
+
+				const price = document.createElement("p");
+				price.className = "product-price";
+				price.textContent = product.price.toLocaleString("vi-VN") + " vnđ";
+
+				const button = document.createElement("button");
+				button.className = "buy-button";
+				button.type = "button";
+				button.textContent = "Đặt mua";
+				button.addEventListener("click", order);
+
+				info.append(name, code, price, button);
+				card.append(image, info);
+				container.append(card);
+			});
+		}
+
+		function listProducts(query) {
+			renderProducts("man", man, query || "");
+			renderProducts("woman", woman, query || "");
+		}
+
+		function order() {
+			alert("thank you your order");
+		}
+
+		document.querySelector(".search").addEventListener("submit", function (event) {
+			event.preventDefault();
+			listProducts(document.getElementById("search-input").value);
+		});
+	</script>
+</body>
+</html>
