@@ -1,4 +1,4 @@
-let t=25
+let t=4
 const kiemtra = (t) => {
         if (t%2==0){
             return "t la so chan"
